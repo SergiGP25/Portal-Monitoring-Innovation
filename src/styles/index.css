@@ -1,0 +1,362 @@
+/* Estilos globales - Monitoring Innovation */
+/* Paleta: magenta (#C6007E), azul cyan (#01BEDB), gris */
+
+:root {
+  --color-primary: #c6007e;
+  --color-primary-light: #d9409e;
+  --color-secondary: #01bedb;
+  --color-secondary-light: #40cee4;
+  --color-text: #424242;
+  --color-text-muted: #757575;
+  --color-icon-muted: #c5c5c5;
+  --color-bg: #ffffff;
+  --color-border: #e0e0e0;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+/* ========== Welcome Page ========== */
+.welcome-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+}
+
+.welcome-page__logo {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  width: 56px;
+  height: 55px;
+}
+
+.welcome-page__content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.welcome-page__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: #0047bb;
+  line-height: 1.2;
+  margin: 0 0 2rem;
+}
+
+.welcome-page__cta {
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #0047bb, var(--color-secondary));
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.welcome-page__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(1, 190, 219, 0.4);
+}
+
+/* ========== Monitoring Header ========== */
+.monitoring-page-wrapper {
+  min-height: 100vh;
+}
+
+.monitoring-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.monitoring-header__logo {
+  display: flex;
+  width: 48px;
+  height: 48px;
+}
+
+.monitoring-header__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.monitoring-header__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ========== Monitoring Header Nav ========== */
+.monitoring-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.monitoring-header__nav-link {
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.monitoring-header__nav-link:hover {
+  background: rgba(198, 0, 126, 0.06);
+  color: var(--color-primary);
+}
+
+.monitoring-header__nav-link--active {
+  background: rgba(198, 0, 126, 0.1);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+
+/* ========== Monitoring Page ========== */
+.monitoring-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .monitoring-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+.monitoring-page__form {
+  position: sticky;
+  top: 2rem;
+}
+
+.monitoring-page__error {
+  color: #c62828;
+  margin: 0 0 1rem;
+  padding: 0.5rem;
+  background: #ffebee;
+  border-radius: var(--radius);
+}
+
+/* ========== Registro Form ========== */
+.registro-form {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.registro-form__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.registro-form__icon-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+}
+
+.registro-form__icon-add img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.registro-form__field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.registro-form__field-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.registro-form__field-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.registro-form__input {
+  flex: 1;
+  border: none;
+  font-size: 1rem;
+  padding: 0.25rem 0;
+  outline: none;
+  background: transparent;
+}
+
+.registro-form__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.registro-form__error {
+  color: #c62828;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.registro-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.registro-form__btn {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.registro-form__btn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.registro-form__btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.registro-form__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.registro-form__btn--cancel {
+  background: transparent;
+  border: 2px solid var(--color-primary);
+}
+
+.registro-form__btn--submit {
+  background: var(--color-secondary);
+}
+
+/* ========== Registros Table ========== */
+.registros-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.registros-table thead {
+  background: var(--color-primary);
+  color: white;
+}
+
+.registros-table th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.registros-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(198, 0, 126, 0.15);
+  color: var(--color-text-muted);
+}
+
+.registros-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.registros-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.registros-table__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.registros-table__action {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.registros-table__action img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.registros-table__action--edit:hover {
+  background: rgba(1, 190, 219, 0.2);
+}
+
+.registros-table__action--delete:hover {
+  background: rgba(198, 0, 126, 0.2);
+}
+
+.registros-table--loading,
+.registros-table--empty {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 3rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}

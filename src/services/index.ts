@@ -1,0 +1,5 @@
+export { marcasService } from './marcas'
+export { sucursalesService } from './sucursales'
+export { aspirantesService } from './aspirantes'
+export { registrosService } from './registros'
+export { ApiError } from './api'

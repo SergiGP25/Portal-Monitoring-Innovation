@@ -1,0 +1,69 @@
+/**
+ * Cliente HTTP base para la API
+ */
+
+import { API_BASE_URL, API_PREFIX } from '@/constants/api'
+
+const baseUrl = `${API_BASE_URL}${API_PREFIX}`
+
+export class ApiError extends Error {
+  status: number
+  detail?: unknown
+
+  constructor(message: string, status: number, detail?: unknown) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.detail = detail
+  }
+}
+
+async function handleResponse<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    let detail: unknown
+    try {
+      detail = await response.json()
+    } catch {
+      detail = await response.text()
+    }
+    throw new ApiError(
+      `Error ${response.status}: ${response.statusText}`,
+      response.status,
+      detail
+    )
+  }
+
+  if (response.status === 204) {
+    return undefined as T
+  }
+
+  return response.json()
+}
+
+export async function apiGet<T>(path: string): Promise<T> {
+  const response = await fetch(`${baseUrl}${path}`)
+  return handleResponse<T>(response)
+}
+
+export async function apiPost<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(`${baseUrl}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  return handleResponse<T>(response)
+}
+
+export async function apiPut<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(`${baseUrl}${path}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  return handleResponse<T>(response)
+}
+
+export async function apiDelete(path: string): Promise<void> {
+  const response = await fetch(`${baseUrl}${path}`, { method: 'DELETE' })
+  return handleResponse<void>(response)
+}
