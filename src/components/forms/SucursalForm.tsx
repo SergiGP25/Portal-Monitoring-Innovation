@@ -3,11 +3,12 @@
  * Campo: nombre
  */
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { sucursalesService } from '@/services'
 import { ApiError } from '@/services'
 import type { SucursalResponse } from '@/types/api'
 
+import iconUbicacionColor from '@/assets/icons/Icon_puntoubicacion1.svg'
 import iconUbicacion from '@/assets/icons/Icon_puntoubicacion.svg'
 import iconCrear from '@/assets/icons/Icon_crear.svg'
 import iconCancelar from '@/assets/icons/Icon_cancelar.svg'
@@ -24,6 +25,14 @@ export function SucursalForm({ sucursal, onSuccess, onCancel }: SucursalFormProp
     const [nombre, setNombre] = useState(sucursal?.nombre ?? '')
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [isCreating, setIsCreating] = useState(false)
+
+    const isActive = isCreating || !!sucursal
+
+    useEffect(() => {
+        setNombre(sucursal?.nombre ?? '')
+        setError(null)
+    }, [sucursal])
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
@@ -36,6 +45,7 @@ export function SucursalForm({ sucursal, onSuccess, onCancel }: SucursalFormProp
                 await sucursalesService.crear({ nombre: nombre.trim() })
             }
             setNombre('')
+            setIsCreating(false)
             onSuccess?.()
         } catch (err) {
             if (err instanceof ApiError) {
@@ -53,20 +63,27 @@ export function SucursalForm({ sucursal, onSuccess, onCancel }: SucursalFormProp
     function handleCancel() {
         setNombre(sucursal?.nombre ?? '')
         setError(null)
+        setIsCreating(false)
         onCancel?.()
     }
 
     return (
         <form className="registro-form" onSubmit={handleSubmit}>
             <div className="registro-form__header">
-                <span className="registro-form__icon-add">
+                <button
+                    type="button"
+                    className="registro-form__icon-add-btn"
+                    onClick={() => setIsCreating(!isCreating)}
+                    aria-label="Crear nueva sucursal"
+                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+                >
                     <img src={iconCrear} alt="" aria-hidden />
-                </span>
+                </button>
             </div>
 
             <div className="registro-form__field">
                 <span className="registro-form__field-icon">
-                    <img src={iconUbicacion} alt="" aria-hidden />
+                    <img src={isActive ? iconUbicacionColor : iconUbicacion} alt="" aria-hidden />
                 </span>
                 <input
                     id="sucursal-nombre"
@@ -77,29 +94,32 @@ export function SucursalForm({ sucursal, onSuccess, onCancel }: SucursalFormProp
                     onChange={(e) => setNombre(e.target.value)}
                     maxLength={100}
                     required
+                    readOnly={!isActive}
                 />
             </div>
 
             {error && <p className="registro-form__error">{error}</p>}
 
-            <div className="registro-form__actions">
-                <button
-                    type="button"
-                    className="registro-form__btn registro-form__btn--cancel"
-                    onClick={handleCancel}
-                    aria-label="Cancelar"
-                >
-                    <img src={iconCancelar} alt="" aria-hidden />
-                </button>
-                <button
-                    type="submit"
-                    className="registro-form__btn registro-form__btn--submit"
-                    disabled={loading || !nombre.trim()}
-                    aria-label={sucursal ? 'Actualizar' : 'Crear'}
-                >
-                    <img src={iconConfirmar} alt="" aria-hidden />
-                </button>
-            </div>
+            {isActive && (
+                <div className="registro-form__actions">
+                    <button
+                        type="button"
+                        className="registro-form__btn registro-form__btn--cancel"
+                        onClick={handleCancel}
+                        aria-label="Cancelar"
+                    >
+                        <img src={iconCancelar} alt="" aria-hidden />
+                    </button>
+                    <button
+                        type="submit"
+                        className="registro-form__btn registro-form__btn--submit"
+                        disabled={loading || !nombre.trim()}
+                        aria-label={sucursal ? 'Actualizar' : 'Crear'}
+                    >
+                        <img src={iconConfirmar} alt="" aria-hidden />
+                    </button>
+                </div>
+            )}
         </form>
     )
 }

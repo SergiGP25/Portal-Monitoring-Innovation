@@ -8,7 +8,10 @@ import { SucursalForm } from '@/components/forms'
 import { sucursalesService } from '@/services'
 import type { SucursalResponse } from '@/types/api'
 import logo from '@/assets/images/Imagologo_motion.svg'
+import { ManagementFooter } from '@/components/layout/ManagementFooter'
 import iconUbicacion from '@/assets/icons/Icon_puntoubicacion.svg'
+import iconEditarColor from '@/assets/icons/Icon_editar1.svg'
+import iconEliminarColor from '@/assets/icons/Icon_eliminar1.svg'
 import iconEditar from '@/assets/icons/Icon_editar.svg'
 import iconEliminar from '@/assets/icons/Icon_eliminar.svg'
 
@@ -17,6 +20,7 @@ export function SucursalesPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
     const [editando, setEditando] = useState<SucursalResponse | undefined>(undefined)
+    const [deletingId, setDeletingId] = useState<number | null>(null)
 
     const fetchSucursales = useCallback(async () => {
         setLoading(true)
@@ -34,13 +38,22 @@ export function SucursalesPage() {
     useEffect(() => { fetchSucursales() }, [fetchSucursales])
 
     async function handleDelete(id: number) {
-        if (!confirm('¿Eliminar esta sucursal?')) return
-        try {
-            await sucursalesService.eliminar(id)
-            await fetchSucursales()
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Error al eliminar')
-        }
+        setDeletingId(id)
+        setTimeout(async () => {
+            try {
+                await sucursalesService.eliminar(id)
+                await fetchSucursales()
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Error al eliminar')
+            } finally {
+                setDeletingId(null)
+            }
+        }, 400)
+    }
+
+    function handleEdit(s: SucursalResponse) {
+        setEditando(s)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
     return (
@@ -89,37 +102,52 @@ export function SucursalesPage() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {sucursales.map((s) => (
-                                    <tr key={s.id}>
-                                        <td>{s.nombre}</td>
-                                        <td>{s.created_at ? new Date(s.created_at).toLocaleDateString('es-MX') : '—'}</td>
-                                        <td>
-                                            <div className="registros-table__actions">
-                                                <button
-                                                    type="button"
-                                                    className="registros-table__action registros-table__action--edit"
-                                                    onClick={() => setEditando(s)}
-                                                    aria-label="Editar"
-                                                >
-                                                    <img src={iconEditar} alt="" aria-hidden />
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    className="registros-table__action registros-table__action--delete"
-                                                    onClick={() => handleDelete(s.id)}
-                                                    aria-label="Eliminar"
-                                                >
-                                                    <img src={iconEliminar} alt="" aria-hidden />
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
+                                {sucursales.map((s) => {
+                                    const isBeingEdited = editando?.id === s.id
+                                    const isDeleting = deletingId === s.id
+                                    return (
+                                        <tr key={s.id} className={isDeleting ? 'row-slide-out' : ''}>
+                                            <td>{s.nombre}</td>
+                                            <td>{s.created_at ? new Date(s.created_at).toLocaleDateString('es-MX') : '—'}</td>
+                                            <td>
+                                                <div className="registros-table__actions">
+                                                    <button
+                                                        type="button"
+                                                        className="registros-table__action registros-table__action--edit"
+                                                        onClick={() => handleEdit(s)}
+                                                        aria-label="Editar"
+                                                        disabled={editando !== undefined}
+                                                    >
+                                                        <img
+                                                            src={isBeingEdited ? iconEditarColor : iconEditar}
+                                                            alt=""
+                                                            aria-hidden
+                                                        />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="registros-table__action registros-table__action--delete"
+                                                        onClick={() => handleDelete(s.id)}
+                                                        aria-label="Eliminar"
+                                                        disabled={editando !== undefined || isDeleting}
+                                                    >
+                                                        <img
+                                                            src={isBeingEdited ? iconEliminarColor : iconEliminar}
+                                                            alt=""
+                                                            aria-hidden
+                                                        />
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    )
+                                })}
                             </tbody>
                         </table>
                     )}
                 </section>
             </div>
+            <ManagementFooter />
         </div>
     )
 }

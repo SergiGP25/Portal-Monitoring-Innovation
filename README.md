@@ -2,9 +2,61 @@
 
 Sistema de monitoreo desarrollado en React + TypeScript + Vite.
 
-## Estructura del Proyecto
+# Arquitectura del Portal Monitoring Innovation
 
-Ver [ARCHITECTURE.md](./ARCHITECTURE.md) para la documentación completa de la arquitectura y estructura de carpetas.
+Estructura de carpetas con arquitectura limpia para el portal React.
+
+## Estructura de Carpetas
+
+```
+src/
+├── app/                    # Configuración de la aplicación
+│   ├── router.tsx          # Rutas y navegación
+│   └── index.tsx           # Exportaciones del módulo
+│
+├── components/             # Componentes reutilizables
+│   ├── ui/                 # Elementos atómicos (Button, Input, Icon)
+│   ├── forms/              # Formularios (AspiranteForm)
+│   ├── tables/             # Tablas de datos (AspirantesTable)
+│   └── layout/             # Layout (MainLayout, Header)
+│
+├── pages/                  # Páginas/Vistas
+│   ├── WelcomePage.tsx     # Pantalla de bienvenida
+│   └── MonitoringPage.tsx  # Vista principal de monitoreo
+│
+├── features/               # Módulos por funcionalidad (opcional)
+│   └── .gitkeep
+│
+├── hooks/                  # Custom hooks
+├── services/               # Lógica de negocio y API
+├── store/                  # Estado global (Context, Zustand, etc.)
+├── utils/                  # Utilidades
+├── types/                  # Tipos TypeScript
+├── constants/              # Constantes
+├── styles/                 # Estilos globales
+│   └── index.css
+│
+├── assets/                 # Recursos estáticos
+│   ├── icons/              # Iconos (autobús, ubicación, persona, etc.)
+│   └── images/             # Imágenes y logos
+│
+├── main.tsx                # Punto de entrada
+└── vite-env.d.ts
+```
+
+## Convenciones
+
+- **Importaciones**: Usar alias `@/` para rutas absolutas (ej: `@/components/ui`)
+- **Componentes**: PascalCase, un componente por archivo
+- **Estilos**: Variables CSS en `:root`, clases BEM para componentes
+- **Tipos**: Centralizados en `src/types/`
+
+## Flujo de Datos
+
+1. **Pages** → Orquestan componentes y conectan con store/services
+2. **Components** → Presentacionales, reciben props
+3. **Services** → Llamadas API y lógica de negocio
+4. **Store** → Estado global compartido
 
 ## API
 
@@ -30,77 +82,3 @@ npm run dev
 - `npm run preview` - Vista previa del build
 
 ---
-
-## React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```

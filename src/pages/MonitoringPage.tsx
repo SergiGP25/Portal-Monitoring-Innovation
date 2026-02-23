@@ -10,11 +10,13 @@ import { RegistrosTable } from '@/components/tables'
 import { registrosService } from '@/services'
 import type { RegistroDetailResponse } from '@/types/api'
 import logo from '@/assets/images/Imagologo_motion.svg'
+import { ManagementFooter } from '@/components/layout/ManagementFooter'
 
 export function MonitoringPage() {
   const [registros, setRegistros] = useState<RegistroDetailResponse[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [editingRegistro, setEditingRegistro] = useState<RegistroDetailResponse | null>(null)
 
   const fetchRegistros = useCallback(async () => {
     setLoading(true)
@@ -34,7 +36,6 @@ export function MonitoringPage() {
   }, [fetchRegistros])
 
   async function handleDelete(id: number) {
-    if (!confirm('¿Eliminar este registro?')) return
     try {
       await registrosService.eliminar(id)
       await fetchRegistros()
@@ -43,8 +44,18 @@ export function MonitoringPage() {
     }
   }
 
-  function handleEdit(_registro: RegistroDetailResponse) {
-    // TODO: Implementar edición con modal o formulario prellenado
+  async function handleEdit(registro: RegistroDetailResponse) {
+    setEditingRegistro(registro)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function handleCancelEdit() {
+    setEditingRegistro(null)
+  }
+
+  const handleFormSuccess = () => {
+    setEditingRegistro(null)
+    fetchRegistros()
   }
 
   return (
@@ -63,7 +74,11 @@ export function MonitoringPage() {
       </header>
       <div className="monitoring-page">
         <aside className="monitoring-page__form">
-          <RegistroForm onSuccess={fetchRegistros} />
+          <RegistroForm
+            onSuccess={handleFormSuccess}
+            onCancel={handleCancelEdit}
+            initialData={editingRegistro ?? undefined}
+          />
         </aside>
         <section className="monitoring-page__table">
           {error && <p className="monitoring-page__error">{error}</p>}
@@ -72,9 +87,11 @@ export function MonitoringPage() {
             onEdit={handleEdit}
             onDelete={handleDelete}
             loading={loading}
+            editingId={editingRegistro?.id}
           />
         </section>
       </div>
+      <ManagementFooter />
     </div>
   )
 }

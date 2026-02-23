@@ -37,6 +37,8 @@ body {
   justify-content: center;
   padding: 2rem;
   background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  position: relative;
+  overflow: hidden;
 }
 
 .welcome-page__logo {
@@ -57,7 +59,33 @@ body {
   font-weight: 700;
   color: #0047bb;
   line-height: 1.2;
-  margin: 0 0 2rem;
+  margin: 0 0 1.5rem;
+}
+
+.welcome-page__btn-continue {
+  padding: 0.75rem 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #0047bb, var(--color-secondary));
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(0, 71, 187, 0.3);
+  margin-top: 1rem;
+}
+
+.welcome-page__btn-continue:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 71, 187, 0.4);
+  background: linear-gradient(135deg, #003a9b, var(--color-secondary-light));
+}
+
+.welcome-page__btn-continue:active {
+  transform: translateY(-1px);
 }
 
 .welcome-page__cta {
@@ -77,9 +105,58 @@ body {
   box-shadow: 0 4px 16px rgba(1, 190, 219, 0.4);
 }
 
+.welcome-footer {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 4rem;
+  gap: 1rem;
+}
+
+.welcome-footer__link {
+  color: var(--color-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.welcome-footer__link:hover {
+  color: var(--color-secondary-light);
+}
+
+.management-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  margin-top: auto;
+}
+
+.management-footer__logo {
+  height: 48px;
+  width: auto;
+  opacity: 0.8;
+}
+
 /* ========== Monitoring Header ========== */
 .monitoring-page-wrapper {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.monitoring-page {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  align-items: start;
 }
 
 .monitoring-header {
@@ -139,16 +216,6 @@ body {
   font-weight: 600;
 }
 
-
-/* ========== Monitoring Page ========== */
-.monitoring-page {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 2rem;
-  padding: 2rem;
-  align-items: start;
-}
 
 @media (max-width: 900px) {
   .monitoring-page {
@@ -275,11 +342,20 @@ body {
 
 .registro-form__btn--cancel {
   background: transparent;
-  border: 2px solid var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  cursor: pointer;
 }
 
 .registro-form__btn--submit {
-  background: var(--color-secondary);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  cursor: pointer;
 }
 
 /* ========== Registros Table ========== */
@@ -359,4 +435,36 @@ body {
   padding: 3rem;
   text-align: center;
   color: var(--color-text-muted);
+}
+
+/* ========== Page Transition - Curtain Semicircular ========== */
+.page-transition-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1500vw;
+  height: 100vh;
+  background-color: white;
+  z-index: 10000;
+  pointer-events: none;
+  /* Formamos el semicírculo en el lado izquierdo */
+  border-top-left-radius: 100vh 100vh;
+  border-bottom-left-radius: 100vh 100vh;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.15);
+  will-change: transform;
+}
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.row-slide-out {
+  animation: slideOutRight 0.4s ease forwards;
+  pointer-events: none;
 }
