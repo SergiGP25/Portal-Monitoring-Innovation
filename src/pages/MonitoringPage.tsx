@@ -1,15 +1,9 @@
-/**
- * MonitoringPage - Vista principal de monitoreo
- * Formulario de entrada + Tabla de registros conectada a la API
- */
-
 import { useState, useEffect, useCallback } from 'react'
-import { Link } from 'react-router-dom'
 import { RegistroForm } from '@/components/forms'
 import { RegistrosTable } from '@/components/tables'
 import { registrosService } from '@/services'
 import type { RegistroDetailResponse } from '@/types/api'
-import logo from '@/assets/images/Imagologo_motion.svg'
+import { ManagementHeader } from '@/components/layout/ManagementHeader'
 import { ManagementFooter } from '@/components/layout/ManagementFooter'
 
 export function MonitoringPage() {
@@ -60,18 +54,7 @@ export function MonitoringPage() {
 
   return (
     <div className="monitoring-page-wrapper">
-      <header className="monitoring-header">
-        <Link to="/" className="monitoring-header__logo">
-          <img src={logo} alt="Monitoring Innovation" />
-        </Link>
-        <h2 className="monitoring-header__title">Gestión de Registros</h2>
-        <nav className="monitoring-header__nav">
-          <Link to="/monitoring" className="monitoring-header__nav-link monitoring-header__nav-link--active">Registros</Link>
-          <Link to="/marcas" className="monitoring-header__nav-link">Marcas</Link>
-          <Link to="/sucursales" className="monitoring-header__nav-link">Sucursales</Link>
-          <Link to="/aspirantes" className="monitoring-header__nav-link">Aspirantes</Link>
-        </nav>
-      </header>
+      <ManagementHeader title="Gestión de Registros" />
       <div className="monitoring-page">
         <aside className="monitoring-page__form">
           <RegistroForm

@@ -1,8 +1,5 @@
-/**
- * Cliente HTTP base para la API
- */
-
 import { API_BASE_URL, API_PREFIX } from '@/constants/api'
+import { authService } from './auth'
 
 const baseUrl = `${API_BASE_URL}${API_PREFIX}`
 
@@ -19,6 +16,12 @@ export class ApiError extends Error {
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
+  if (response.status === 401) {
+    authService.logout()
+    window.location.href = window.location.origin + '/login'
+    throw new ApiError('Sesión expirada', 401)
+  }
+
   if (!response.ok) {
     let detail: unknown
     try {
@@ -40,15 +43,30 @@ async function handleResponse<T>(response: Response): Promise<T> {
   return response.json()
 }
 
+function getHeaders(contentType: string = 'application/json'): HeadersInit {
+  const headers: Record<string, string> = {
+    'Content-Type': contentType,
+  }
+
+  const token = authService.getToken()
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`
+  }
+
+  return headers
+}
+
 export async function apiGet<T>(path: string): Promise<T> {
-  const response = await fetch(`${baseUrl}${path}`)
+  const response = await fetch(`${baseUrl}${path}`, {
+    headers: getHeaders(),
+  })
   return handleResponse<T>(response)
 }
 
 export async function apiPost<T>(path: string, body: unknown): Promise<T> {
   const response = await fetch(`${baseUrl}${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getHeaders(),
     body: JSON.stringify(body),
   })
   return handleResponse<T>(response)
@@ -57,13 +75,16 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
 export async function apiPut<T>(path: string, body: unknown): Promise<T> {
   const response = await fetch(`${baseUrl}${path}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getHeaders(),
     body: JSON.stringify(body),
   })
   return handleResponse<T>(response)
 }
 
 export async function apiDelete(path: string): Promise<void> {
-  const response = await fetch(`${baseUrl}${path}`, { method: 'DELETE' })
+  const response = await fetch(`${baseUrl}${path}`, {
+    method: 'DELETE',
+    headers: getHeaders(),
+  })
   return handleResponse<void>(response)
 }

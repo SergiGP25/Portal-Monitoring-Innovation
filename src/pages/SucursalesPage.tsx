@@ -1,13 +1,8 @@
-/**
- * SucursalesPage - Gestión de Sucursales
- */
-
 import { useState, useEffect, useCallback } from 'react'
-import { Link } from 'react-router-dom'
 import { SucursalForm } from '@/components/forms'
 import { sucursalesService } from '@/services'
 import type { SucursalResponse } from '@/types/api'
-import logo from '@/assets/images/Imagologo_motion.svg'
+import { ManagementHeader } from '@/components/layout/ManagementHeader'
 import { ManagementFooter } from '@/components/layout/ManagementFooter'
 import iconUbicacion from '@/assets/icons/Icon_puntoubicacion.svg'
 import iconEditarColor from '@/assets/icons/Icon_editar1.svg'
@@ -58,18 +53,7 @@ export function SucursalesPage() {
 
     return (
         <div className="monitoring-page-wrapper">
-            <header className="monitoring-header">
-                <Link to="/" className="monitoring-header__logo">
-                    <img src={logo} alt="Monitoring Innovation" />
-                </Link>
-                <h2 className="monitoring-header__title">Gestión de Sucursales</h2>
-                <nav className="monitoring-header__nav">
-                    <Link to="/monitoring" className="monitoring-header__nav-link">Registros</Link>
-                    <Link to="/marcas" className="monitoring-header__nav-link">Marcas</Link>
-                    <Link to="/sucursales" className="monitoring-header__nav-link monitoring-header__nav-link--active">Sucursales</Link>
-                    <Link to="/aspirantes" className="monitoring-header__nav-link">Aspirantes</Link>
-                </nav>
-            </header>
+            <ManagementHeader title="Gestión de Sucursales" />
 
             <div className="monitoring-page">
                 <aside className="monitoring-page__form">

@@ -1,13 +1,8 @@
-/**
- * MarcasPage - Gestión de Marcas
- */
-
 import { useState, useEffect, useCallback } from 'react'
-import { Link } from 'react-router-dom'
 import { MarcaForm } from '@/components/forms'
 import { marcasService } from '@/services'
 import type { MarcaResponse } from '@/types/api'
-import logo from '@/assets/images/Imagologo_motion.svg'
+import { ManagementHeader } from '@/components/layout/ManagementHeader'
 import { ManagementFooter } from '@/components/layout/ManagementFooter'
 import iconVehiculo from '@/assets/icons/Icon_vehiculo.svg'
 import iconEditarColor from '@/assets/icons/Icon_editar1.svg'
@@ -59,18 +54,7 @@ export function MarcasPage() {
 
     return (
         <div className="monitoring-page-wrapper">
-            <header className="monitoring-header">
-                <Link to="/" className="monitoring-header__logo">
-                    <img src={logo} alt="Monitoring Innovation" />
-                </Link>
-                <h2 className="monitoring-header__title">Gestión de Marcas</h2>
-                <nav className="monitoring-header__nav">
-                    <Link to="/monitoring" className="monitoring-header__nav-link">Registros</Link>
-                    <Link to="/marcas" className="monitoring-header__nav-link monitoring-header__nav-link--active">Marcas</Link>
-                    <Link to="/sucursales" className="monitoring-header__nav-link">Sucursales</Link>
-                    <Link to="/aspirantes" className="monitoring-header__nav-link">Aspirantes</Link>
-                </nav>
-            </header>
+            <ManagementHeader title="Gestión de Marcas" />
 
             <div className="monitoring-page">
                 <aside className="monitoring-page__form">
